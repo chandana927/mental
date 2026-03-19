@@ -1,0 +1,1311 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - MindfulSpace AI</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .community-page {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: var(--background-light);
+        }
+
+        .community-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 1.5rem;
+            height: calc(100vh - 80px);
+        }
+
+        /* Sidebar Styles */
+        .community-sidebar {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .user-profile {
+            text-align: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary-color);
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            display: inline-block;
+        }
+
+        .online-count {
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .online-count h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .chat-rooms {
+            flex: 1;
+        }
+
+        .chat-rooms h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .room-list {
+            list-style: none;
+        }
+
+        .room-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 0.3rem;
+        }
+
+        .room-item:hover {
+            background: var(--glass-bg);
+        }
+
+        .room-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .room-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--glass-bg);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .room-item.active .room-icon {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .room-info {
+            flex: 1;
+        }
+
+        .room-name {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .room-meta {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .unread-badge {
+            background: var(--danger);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+        }
+
+        /* Main Chat Area */
+        .chat-main {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header-info h2 {
+            margin-bottom: 0.3rem;
+        }
+
+        .chat-header-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .chat-header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .header-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message-date-divider {
+            text-align: center;
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .message-date-divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .message-date-divider span {
+            background: var(--card-bg);
+            padding: 0.3rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            position: relative;
+            z-index: 2;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            max-width: 70%;
+            animation: fadeInUp 0.3s;
+        }
+
+        .message.own {
+            margin-left: auto;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .message-bubble {
+            background: var(--glass-bg);
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            position: relative;
+        }
+
+        .message.own .message-bubble {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .message-name {
+            font-weight: 600;
+        }
+
+        .message-time {
+            color: var(--text-light);
+        }
+
+        .message.own .message-time {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .message-content {
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.3rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .message:hover .message-actions {
+            opacity: 1;
+        }
+
+        .message-action {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .message.own .message-action {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: var(--glass-bg);
+            border-radius: var(--radius-lg);
+            padding: 0.8rem 1rem;
+        }
+
+        .chat-input textarea {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-size: 1rem;
+            resize: none;
+            max-height: 100px;
+        }
+
+        .chat-input textarea:focus {
+            outline: none;
+        }
+
+        .chat-input-tools {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .input-tool {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .input-tool:hover {
+            color: var(--primary-color);
+        }
+
+        .send-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Right Sidebar - Community Info */
+        .community-info {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .info-section {
+            margin-bottom: 2rem;
+        }
+
+        .info-section h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .member-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem;
+            border-radius: var(--radius-md);
+            transition: all 0.3s;
+        }
+
+        .member-item:hover {
+            background: var(--glass-bg);
+        }
+
+        .member-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .member-status {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .member-status.online .status-dot {
+            background: var(--success);
+        }
+
+        .resources-list {
+            list-style: none;
+        }
+
+        .resources-list li {
+            padding: 0.5rem;
+            margin-bottom: 0.3rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .resources-list li:hover {
+            background: var(--glass-bg);
+            transform: translateX(5px);
+        }
+
+        .rules-list {
+            list-style: none;
+        }
+
+        .rules-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .rules-list li:last-child {
+            border-bottom: none;
+        }
+
+        .rule-number {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Emoji Picker */
+        .emoji-picker {
+            position: absolute;
+            bottom: 100px;
+            right: 20px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.5rem;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 100;
+        }
+
+        .emoji-picker.active {
+            display: grid;
+            animation: fadeInUp 0.3s;
+        }
+
+        .emoji-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            transition: all 0.3s;
+        }
+
+        .emoji-item:hover {
+            background: var(--glass-bg);
+            transform: scale(1.1);
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .typing-dots span {
+            width: 4px;
+            height: 4px;
+            background: var(--text-light);
+            border-radius: 50%;
+            animation: typing 1s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .community-container {
+                grid-template-columns: 250px 1fr;
+            }
+            .community-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .community-container {
+                grid-template-columns: 1fr;
+            }
+            .community-sidebar {
+                display: none;
+            }
+            .mobile-sidebar-toggle {
+                display: block;
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                z-index: 100;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>MindfulSpace<span class="ai-badge">AI</span></span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="mood-tracker.html">Mood Tracker</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="community.html" class="active">Community</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="therapist-connect.html">Therapist</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="theme-switcher">
+                    <button onclick="cycleTheme()" class="theme-btn">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                </div>
+                <div class="user-menu" id="userMenu">
+                    <img src="../assets/images/default-avatar.png" alt="User" class="user-avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="community-page">
+        <div class="community-container">
+            <!-- Left Sidebar -->
+            <div class="community-sidebar">
+                <div class="user-profile">
+                    <img src="../assets/images/default-avatar.png" alt="Profile" class="profile-avatar" id="profileAvatar">
+                    <div class="profile-name" id="profileName">Anonymous User</div>
+                    <div class="profile-status">
+                        <span class="status-dot"></span>
+                        <span>Online</span>
+                    </div>
+                </div>
+
+                <div class="online-count">
+                    <h3 id="onlineCount">127</h3>
+                    <p>members online</p>
+                </div>
+
+                <div class="chat-rooms">
+                    <h3><i class="fas fa-comments"></i> Chat Rooms</h3>
+                    <ul class="room-list" id="roomList">
+                        <li class="room-item active" onclick="switchRoom('general')">
+                            <div class="room-icon"><i class="fas fa-globe"></i></div>
+                            <div class="room-info">
+                                <div class="room-name">General Support</div>
+                                <div class="room-meta">2.3k members</div>
+                            </div>
+                        </li>
+                        <li class="room-item" onclick="switchRoom('anxiety')">
+                            <div class="room-icon"><i class="fas fa-brain"></i></div>
+                            <div class="room-info">
+                                <div class="room-name">Anxiety Support</div>
+                                <div class="room-meta">1.2k members</div>
+                            </div>
+                            <span class="unread-badge">3</span>
+                        </li>
+                        <li class="room-item" onclick="switchRoom('depression')">
+                            <div class="room-icon"><i class="fas fa-cloud-rain"></i></div>
+                            <div class="room-info">
+                                <div class="room-name">Depression Support</div>
+                                <div class="room-meta">987 members</div>
+                            </div>
+                        </li>
+                        <li class="room-item" onclick="switchRoom('mindfulness')">
+                            <div class="room-icon"><i class="fas fa-spa"></i></div>
+                            <div class="room-info">
+                                <div class="room-name">Mindfulness</div>
+                                <div class="room-meta">654 members</div>
+                            </div>
+                        </li>
+                        <li class="room-item" onclick="switchRoom('grief')">
+                            <div class="room-icon"><i class="fas fa-heart"></i></div>
+                            <div class="room-info">
+                                <div class="room-name">Grief & Loss</div>
+                                <div class="room-meta">432 members</div>
+                            </div>
+                        </li>
+                        <li class="room-item" onclick="switchRoom('lgbtq')">
+                            <div class="room-icon"><i class="fas fa-rainbow"></i></div>
+                            <div class="room-info">
+                                <div class="room-name">LGBTQ+ Support</div>
+                                <div class="room-meta">789 members</div>
+                            </div>
+                        </li>
+                        <li class="room-item" onclick="switchRoom('teen')">
+                            <div class="room-icon"><i class="fas fa-child"></i></div>
+                            <div class="room-info">
+                                <div class="room-name">Teen Support</div>
+                                <div class="room-meta">567 members</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="quick-actions" style="margin-top: auto;">
+                    <button class="btn btn-secondary btn-full" onclick="createPrivateRoom()">
+                        <i class="fas fa-lock"></i> Create Private Room
+                    </button>
+                    <button class="btn btn-primary btn-full" onclick="findTherapist()">
+                        <i class="fas fa-user-md"></i> Talk to Therapist
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div class="chat-main">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <h2 id="currentRoom">General Support</h2>
+                        <p id="roomDescription">A safe space for everyone to share and support each other</p>
+                    </div>
+                    <div class="chat-header-actions">
+                        <button class="header-btn" onclick="toggleMute()" title="Mute notifications">
+                            <i class="fas fa-bell"></i>
+                        </button>
+                        <button class="header-btn" onclick="togglePin()" title="Pin this chat">
+                            <i class="fas fa-thumbtack"></i>
+                        </button>
+                        <button class="header-btn" onclick="showRoomInfo()" title="Room info">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be populated here -->
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <span>Someone is typing</span>
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Emoji Picker -->
+                <div class="emoji-picker" id="emojiPicker">
+                    <div class="emoji-item" onclick="addEmoji('😊')">😊</div>
+                    <div class="emoji-item" onclick="addEmoji('😂')">😂</div>
+                    <div class="emoji-item" onclick="addEmoji('😍')">😍</div>
+                    <div class="emoji-item" onclick="addEmoji('😢')">😢</div>
+                    <div class="emoji-item" onclick="addEmoji('😭')">😭</div>
+                    <div class="emoji-item" onclick="addEmoji('😤')">😤</div>
+                    <div class="emoji-item" onclick="addEmoji('😱')">😱</div>
+                    <div class="emoji-item" onclick="addEmoji('😴')">😴</div>
+                    <div class="emoji-item" onclick="addEmoji('👍')">👍</div>
+                    <div class="emoji-item" onclick="addEmoji('❤️')">❤️</div>
+                    <div class="emoji-item" onclick="addEmoji('🔥')">🔥</div>
+                    <div class="emoji-item" onclick="addEmoji('✨')">✨</div>
+                    <div class="emoji-item" onclick="addEmoji('🌟')">🌟</div>
+                    <div class="emoji-item" onclick="addEmoji('💪')">💪</div>
+                    <div class="emoji-item" onclick="addEmoji('🙏')">🙏</div>
+                    <div class="emoji-item" onclick="addEmoji('🤗')">🤗</div>
+                    <div class="emoji-item" onclick="addEmoji('🧘')">🧘</div>
+                    <div class="emoji-item" onclick="addEmoji('💚')">💚</div>
+                </div>
+
+                <div class="chat-input-area">
+                    <div class="chat-input-wrapper">
+                        <div class="chat-input">
+                            <textarea id="messageInput" placeholder="Type your message..." rows="1" oninput="autoResize(this)" onkeypress="handleKeyPress(event)"></textarea>
+                            <div class="chat-input-tools">
+                                <button class="input-tool" onclick="toggleEmojiPicker()">
+                                    <i class="fas fa-smile"></i>
+                                </button>
+                                <button class="input-tool" onclick="attachFile()">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button class="input-tool" onclick="addVoiceMessage()">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <span class="input-tool" id="charCount">0/500</span>
+                            </div>
+                        </div>
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar - Community Info -->
+            <div class="community-info">
+                <div class="info-section">
+                    <h3><i class="fas fa-users"></i> Active Members</h3>
+                    <div class="member-list" id="memberList">
+                        <!-- Members will be populated here -->
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3><i class="fas fa-link"></i> Helpful Resources</h3>
+                    <ul class="resources-list">
+                        <li onclick="openResource('crisis')">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> Crisis Support
+                        </li>
+                        <li onclick="openResource('articles')">
+                            <i class="fas fa-newspaper"></i> Mental Health Articles
+                        </li>
+                        <li onclick="openResource('videos')">
+                            <i class="fas fa-video"></i> Guided Videos
+                        </li>
+                        <li onclick="openResource('podcasts')">
+                            <i class="fas fa-podcast"></i> Mental Health Podcasts
+                        </li>
+                        <li onclick="openResource('worksheets')">
+                            <i class="fas fa-file-alt"></i> Worksheets & Exercises
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3><i class="fas fa-gavel"></i> Community Rules</h3>
+                    <ul class="rules-list">
+                        <li><span class="rule-number">1</span> Be respectful and kind</li>
+                        <li><span class="rule-number">2</span> No judgment or criticism</li>
+                        <li><span class="rule-number">3</span> Keep it confidential</li>
+                        <li><span class="rule-number">4</span> No medical advice</li>
+                        <li><span class="rule-number">5</span> Report concerns to moderators</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3><i class="fas fa-star"></i> Community Champions</h3>
+                    <div class="member-list">
+                        <div class="member-item">
+                            <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Champion" class="member-avatar">
+                            <div class="member-info">
+                                <div class="member-name">Sarah</div>
+                                <div class="member-status">Helped 1.2k people</div>
+                            </div>
+                            <i class="fas fa-crown" style="color: gold;"></i>
+                        </div>
+                        <div class="member-item">
+                            <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="Champion" class="member-avatar">
+                            <div class="member-info">
+                                <div class="member-name">Michael</div>
+                                <div class="member-status">Helped 987 people</div>
+                            </div>
+                            <i class="fas fa-crown" style="color: silver;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button class="mobile-sidebar-toggle" style="display: none;" onclick="toggleMobileSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Community specific JavaScript
+        let currentRoom = 'general';
+        let messages = [];
+        let members = [];
+        let typingTimeout;
+        let messageCount = 0;
+
+        // Sample data
+        const sampleMessages = [
+            {
+                id: 1,
+                user: 'Sarah',
+                avatar: 'https://randomuser.me/api/portraits/women/1.jpg',
+                message: 'Hello everyone! How is your day going?',
+                time: '10:30 AM',
+                own: false,
+                reactions: ['❤️', '👍']
+            },
+            {
+                id: 2,
+                user: 'Michael',
+                avatar: 'https://randomuser.me/api/portraits/men/2.jpg',
+                message: 'Feeling a bit anxious today, but this community helps.',
+                time: '10:32 AM',
+                own: false,
+                reactions: ['🤗']
+            },
+            {
+                id: 3,
+                user: 'You',
+                avatar: '../assets/images/default-avatar.png',
+                message: 'You\'re not alone, Michael. We\'re here for you!',
+                time: '10:33 AM',
+                own: true,
+                reactions: []
+            },
+            {
+                id: 4,
+                user: 'Emily',
+                avatar: 'https://randomuser.me/api/portraits/women/3.jpg',
+                message: 'Just finished my morning meditation. Feeling peaceful 🧘',
+                time: '10:35 AM',
+                own: false,
+                reactions: ['🌟', '🧘']
+            }
+        ];
+
+        const sampleMembers = [
+            { name: 'Sarah', status: 'online', avatar: 'https://randomuser.me/api/portraits/women/1.jpg' },
+            { name: 'Michael', status: 'online', avatar: 'https://randomuser.me/api/portraits/men/2.jpg' },
+            { name: 'Emily', status: 'online', avatar: 'https://randomuser.me/api/portraits/women/3.jpg' },
+            { name: 'David', status: 'away', avatar: 'https://randomuser.me/api/portraits/men/4.jpg' },
+            { name: 'Lisa', status: 'online', avatar: 'https://randomuser.me/api/portraits/women/5.jpg' },
+            { name: 'James', status: 'offline', avatar: 'https://randomuser.me/api/portraits/men/6.jpg' }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMessages();
+            loadMembers();
+            setupEventListeners();
+            startMessageSimulation();
+        });
+
+        function loadMessages() {
+            const chatMessages = document.getElementById('chatMessages');
+            messages = sampleMessages;
+
+            chatMessages.innerHTML = `
+                <div class="message-date-divider">
+                    <span>Today</span>
+                </div>
+                ${messages.map(msg => createMessageHTML(msg)).join('')}
+            `;
+        }
+
+        function createMessageHTML(msg) {
+            return `
+                <div class="message ${msg.own ? 'own' : ''}" id="message-${msg.id}">
+                    <img src="${msg.avatar}" alt="${msg.user}" class="message-avatar">
+                    <div class="message-bubble">
+                        <div class="message-header">
+                            <span class="message-name">${msg.user}</span>
+                            <span class="message-time">${msg.time}</span>
+                        </div>
+                        <div class="message-content">${msg.message}</div>
+                        ${msg.reactions.length ? `
+                            <div class="message-reactions">
+                                ${msg.reactions.map(r => `<span class="reaction">${r}</span>`).join('')}
+                            </div>
+                        ` : ''}
+                        <div class="message-actions">
+                            <button class="message-action" onclick="reactToMessage(${msg.id}, '❤️')">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button class="message-action" onclick="replyToMessage(${msg.id})">
+                                <i class="far fa-comment"></i>
+                            </button>
+                            <button class="message-action" onclick="reportMessage(${msg.id})">
+                                <i class="far fa-flag"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadMembers() {
+            const memberList = document.getElementById('memberList');
+            members = sampleMembers;
+
+            memberList.innerHTML = members.map(member => `
+                <div class="member-item">
+                    <img src="${member.avatar}" alt="${member.name}" class="member-avatar">
+                    <div class="member-info">
+                        <div class="member-name">${member.name}</div>
+                        <div class="member-status ${member.status}">
+                            <span class="status-dot"></span>
+                            ${member.status}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update online count
+            const onlineCount = members.filter(m => m.status === 'online').length;
+            document.getElementById('onlineCount').textContent = onlineCount;
+        }
+
+        function setupEventListeners() {
+            // Typing indicator
+            const input = document.getElementById('messageInput');
+            input.addEventListener('input', function() {
+                clearTimeout(typingTimeout);
+                showTypingIndicator();
+                
+                typingTimeout = setTimeout(() => {
+                    hideTypingIndicator();
+                }, 2000);
+            });
+
+            // Character count
+            input.addEventListener('keyup', function() {
+                const count = this.value.length;
+                document.getElementById('charCount').textContent = count + '/500';
+                
+                if (count > 500) {
+                    this.value = this.value.substring(0, 500);
+                }
+            });
+        }
+
+        function startMessageSimulation() {
+            // Simulate incoming messages
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const users = ['Sarah', 'Michael', 'Emily', 'David'];
+                    const randomUser = users[Math.floor(Math.random() * users.length)];
+                    const randomMessages = [
+                        'How is everyone doing today?',
+                        'Sending positive vibes to all! ✨',
+                        'Just joined this community and already feeling supported 🤗',
+                        'Anyone want to chat about mindfulness?',
+                        'Remember to take deep breaths today 💚'
+                    ];
+                    
+                    const newMessage = {
+                        id: Date.now(),
+                        user: randomUser,
+                        avatar: `https://randomuser.me/api/portraits/${randomUser === 'Sarah' || randomUser === 'Emily' ? 'women' : 'men'}/${Math.floor(Math.random() * 10)}.jpg`,
+                        message: randomMessages[Math.floor(Math.random() * randomMessages.length)],
+                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                        own: false,
+                        reactions: []
+                    };
+
+                    addIncomingMessage(newMessage);
+                }
+            }, 15000);
+        }
+
+        function addIncomingMessage(message) {
+            messages.push(message);
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML += createMessageHTML(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Show notification
+            if (Notification.permission === 'granted' && !document.hasFocus()) {
+                new Notification('New message in ' + currentRoom, {
+                    body: message.user + ': ' + message.message,
+                    icon: message.avatar
+                });
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const messageText = input.value.trim();
+            
+            if (!messageText) return;
+
+            const newMessage = {
+                id: Date.now(),
+                user: 'You',
+                avatar: '../assets/images/default-avatar.png',
+                message: messageText,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                own: true,
+                reactions: []
+            };
+
+            messages.push(newMessage);
+            
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML += createMessageHTML(newMessage);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            input.value = '';
+            document.getElementById('charCount').textContent = '0/500';
+            
+            // Simulate response after 2-5 seconds
+            setTimeout(() => {
+                if (Math.random() > 0.5) {
+                    simulateResponse();
+                }
+            }, 2000 + Math.random() * 3000);
+        }
+
+        function simulateResponse() {
+            const users = ['Sarah', 'Michael', 'Emily'];
+            const responses = [
+                'Thanks for sharing!',
+                'That\'s really helpful, thank you!',
+                'I feel the same way sometimes.',
+                'Sending you positive energy!',
+                'You\'re doing great!'
+            ];
+            
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const responseMessage = {
+                id: Date.now(),
+                user: randomUser,
+                avatar: `https://randomuser.me/api/portraits/${randomUser === 'Emily' ? 'women' : 'men'}/1.jpg`,
+                message: responses[Math.floor(Math.random() * responses.length)],
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                own: false,
+                reactions: []
+            };
+
+            addIncomingMessage(responseMessage);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = (textarea.scrollHeight) + 'px';
+        }
+
+        function toggleEmojiPicker() {
+            document.getElementById('emojiPicker').classList.toggle('active');
+        }
+
+        function addEmoji(emoji) {
+            const input = document.getElementById('messageInput');
+            input.value += emoji;
+            input.focus();
+            toggleEmojiPicker();
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function switchRoom(room) {
+            currentRoom = room;
+            
+            // Update active room
+            document.querySelectorAll('.room-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Update room name
+            const roomNames = {
+                general: 'General Support',
+                anxiety: 'Anxiety Support',
+                depression: 'Depression Support',
+                mindfulness: 'Mindfulness',
+                grief: 'Grief & Loss',
+                lgbtq: 'LGBTQ+ Support',
+                teen: 'Teen Support'
+            };
+            
+            document.getElementById('currentRoom').textContent = roomNames[room];
+            
+            // Clear and load room messages
+            messages = [];
+            loadMessages();
+            
+            showNotification(`Switched to ${roomNames[room]} room`, 'info');
+        }
+
+        function reactToMessage(messageId, reaction) {
+            const message = messages.find(m => m.id === messageId);
+            if (message) {
+                if (!message.reactions) message.reactions = [];
+                if (!message.reactions.includes(reaction)) {
+                    message.reactions.push(reaction);
+                    
+                    // Update UI
+                    const messageEl = document.getElementById(`message-${messageId}`);
+                    const reactionsEl = messageEl.querySelector('.message-reactions');
+                    if (reactionsEl) {
+                        reactionsEl.innerHTML += `<span class="reaction">${reaction}</span>`;
+                    }
+                }
+            }
+        }
+
+        function replyToMessage(messageId) {
+            const message = messages.find(m => m.id === messageId);
+            if (message) {
+                document.getElementById('messageInput').value = `@${message.user} `;
+                document.getElementById('messageInput').focus();
+            }
+        }
+
+        function reportMessage(messageId) {
+            if (confirm('Report this message to moderators?')) {
+                showNotification('Message reported. Thank you for keeping our community safe!', 'success');
+            }
+        }
+
+        function createPrivateRoom() {
+            const roomName = prompt('Enter a name for your private room:');
+            if (roomName) {
+                showNotification(`Private room "${roomName}" created! Invite friends to join.`, 'success');
+            }
+        }
+
+        function findTherapist() {
+            window.location.href = 'therapist-connect.html';
+        }
+
+        function toggleMute() {
+            const btn = event.currentTarget;
+            btn.classList.toggle('active');
+            showNotification(btn.classList.contains('active') ? 'Notifications muted' : 'Notifications unmuted', 'info');
+        }
+
+        function togglePin() {
+            const btn = event.currentTarget;
+            btn.classList.toggle('active');
+            showNotification(btn.classList.contains('active') ? 'Chat pinned' : 'Chat unpinned', 'info');
+        }
+
+        function showRoomInfo() {
+            const roomInfo = `
+                <strong>Room: ${document.getElementById('currentRoom').textContent}</strong><br>
+                Created: March 2024<br>
+                Members: 2.3k<br>
+                Moderators: Sarah, Michael, Emily<br>
+                Description: A safe space for everyone to share and support each other.
+            `;
+            alert(roomInfo);
+        }
+
+        function attachFile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    // In real app, upload file
+                    showNotification('File ready to send: ' + file.name, 'success');
+                }
+            };
+            input.click();
+        }
+
+        function addVoiceMessage() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                const recognition = new SpeechRecognition();
+                
+                recognition.onstart = function() {
+                    showNotification('Listening...', 'info');
+                };
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('messageInput').value += transcript;
+                };
+                
+                recognition.start();
+            } else {
+                showNotification('Voice input not supported in your browser', 'error');
+            }
+        }
+
+        function openResource(resource) {
+            switch(resource) {
+                case 'crisis':
+                    window.location.href = 'resources.html#emergency';
+                    break;
+                case 'articles':
+                    window.location.href = 'resources.html#articles';
+                    break;
+                case 'videos':
+                    window.location.href = 'resources.html#videos';
+                    break;
+                case 'podcasts':
+                    window.location.href = 'resources.html#podcasts';
+                    break;
+                case 'worksheets':
+                    window.open('https://www.therapistaid.com', '_blank');
+                    break;
+            }
+        }
+
+        function toggleMobileSidebar() {
+            document.querySelector('.community-sidebar').classList.toggle('active');
+        }
+
+        function showNotification(message, type = 'info') {
+            if (typeof NotificationSystem !== 'undefined') {
+                NotificationSystem.show(message, type);
+            } else {
+                alert(message);
+            }
+        }
+
+        // Request notification permission
+        if (Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>

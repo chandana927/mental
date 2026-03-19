@@ -1,0 +1,712 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindfulSpace AI | Advanced Mental Wellness Platform</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="AI-powered mental health support with mood tracking, journaling, and community support">
+    <meta name="keywords" content="mental health, mood tracker, journal, therapy, mindfulness, AI">
+    <meta name="author" content="MindfulSpace">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6c5ce7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js for advanced analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- TensorFlow.js for AI suggestions -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <i class="fas fa-leaf fa-spin"></i>
+            <span>Loading MindfulSpace AI...</span>
+        </div>
+    </div>
+
+    <!-- Emergency Floating Button -->
+    <div class="emergency-fab" id="emergencyFab">
+        <button class="emergency-btn pulse-animation" onclick="openEmergencyModal()">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>Emergency Help</span>
+        </button>
+    </div>
+
+    <!-- Navigation with Glassmorphism -->
+    <nav class="navbar glass-effect">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf fa-spin-slow"></i>
+                <span>MindfulSpace<span class="ai-badge">AI</span></span>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active" data-tooltip="Home"><i class="fas fa-home"></i><span>Home</span></a></li>
+                <li><a href="pages/mood-tracker.html" data-tooltip="Track your mood"><i class="fas fa-chart-line"></i><span>Mood</span></a></li>
+                <li><a href="pages/journal.html" data-tooltip="Write journal"><i class="fas fa-book-open"></i><span>Journal</span></a></li>
+                <li><a href="pages/community.html" data-tooltip="Join community"><i class="fas fa-users"></i><span>Community</span></a></li>
+                <li><a href="pages/resources.html" data-tooltip="Resources"><i class="fas fa-heart"></i><span>Resources</span></a></li>
+                <li><a href="pages/therapist-connect.html" data-tooltip="Find therapist"><i class="fas fa-user-md"></i><span>Therapist</span></a></li>
+            </ul>
+
+            <!-- Right Side Actions -->
+            <div class="nav-actions">
+                <!-- Theme Switcher -->
+                <div class="theme-switcher">
+                    <button onclick="cycleTheme()" class="theme-btn" id="themeBtn">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                    <div class="theme-preview" id="themePreview"></div>
+                </div>
+
+                <!-- Notification Bell -->
+                <div class="notification-bell" onclick="toggleNotifications()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">3</span>
+                </div>
+
+                <!-- User Menu (shown when logged in) -->
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <img src="assets/images/default-avatar.png" alt="User" class="user-avatar" id="userAvatar">
+                    <div class="user-dropdown">
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="#" onclick="viewProfile()"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="viewSettings()"><i class="fas fa-cog"></i> Settings</a>
+                        <hr>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+
+                <!-- Auth Buttons (shown when logged out) -->
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn-login" onclick="openModal('login')">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button class="btn-signup" onclick="openModal('signup')">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Particle Background -->
+    <section class="hero advanced-hero">
+        <div id="particles-js"></div>
+        <div class="hero-content animate__animated animate__fadeInUp">
+            <span class="hero-badge">
+                <i class="fas fa-robot"></i> AI-Powered Mental Wellness
+            </span>
+            <h1>
+                Your Journey to <span class="gradient-text">Mental Wellness</span><br>
+                <span class="typewriter" id="typewriter"></span>
+            </h1>
+            <p class="hero-description">
+                Experience the future of mental health support with AI-driven insights, 
+                anonymous community, and professional guidance — all in one safe space.
+            </p>
+            
+            <div class="hero-cta">
+                <button class="btn btn-primary btn-large glow-effect" onclick="startAssessment()">
+                    <i class="fas fa-brain"></i>
+                    Take Free Assessment
+                </button>
+                <button class="btn btn-outline btn-large" onclick="watchDemo()">
+                    <i class="fas fa-play-circle"></i>
+                    Watch Demo
+                </button>
+            </div>
+
+            <!-- Live Stats Counter -->
+            <div class="live-stats">
+                <div class="stat-item">
+                    <span class="stat-number counter" data-target="10000">0</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number counter" data-target="50000">0</span>
+                    <span class="stat-label">Journal Entries</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number counter" data-target="95">0</span>
+                    <span class="stat-label">% Satisfaction</span>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+                <span><i class="fas fa-shield-alt"></i> HIPAA Compliant</span>
+                <span><i class="fas fa-lock"></i> End-to-End Encrypted</span>
+                <span><i class="fas fa-robot"></i> AI-Powered</span>
+            </div>
+        </div>
+
+        <!-- 3D Animated Illustration -->
+        <div class="hero-illustration">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+            <img src="https://illustrations.popsy.co/white/mental-health.svg" alt="Mental Health" class="floating">
+        </div>
+    </section>
+
+    <!-- Quick Actions Speed Dial -->
+    <div class="speed-dial">
+        <button class="speed-dial-btn" onclick="quickMood()">
+            <i class="fas fa-smile"></i>
+            <span>Quick Mood</span>
+        </button>
+        <button class="speed-dial-btn" onclick="quickJournal()">
+            <i class="fas fa-pen"></i>
+            <span>Quick Journal</span>
+        </button>
+        <button class="speed-dial-btn" onclick="quickBreathing()">
+            <i class="fas fa-lungs"></i>
+            <span>Breathing</span>
+        </button>
+        <button class="speed-dial-btn" onclick="quickChat()">
+            <i class="fas fa-comment"></i>
+            <span>Chat</span>
+        </button>
+    </div>
+
+    <!-- AI Mood Predictor Card -->
+    <section class="ai-predictor-section">
+        <div class="container">
+            <div class="ai-card glass-effect">
+                <div class="ai-header">
+                    <i class="fas fa-robot"></i>
+                    <h2>AI Mood Predictor</h2>
+                    <span class="live-badge">LIVE</span>
+                </div>
+                <div class="ai-content">
+                    <div class="prediction-chart">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                    <div class="prediction-insights">
+                        <div class="insight-card">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <span class="insight-label">Next 7 Days Trend</span>
+                                <span class="insight-value positive">↑ 15% Improvement</span>
+                            </div>
+                        </div>
+                        <div class="insight-card">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <span class="insight-label">Risk Alert</span>
+                                <span class="insight-value warning">Low Anxiety Risk</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid with Interactive Cards -->
+    <section class="features-advanced" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Why Choose Us</span>
+                <h2>Advanced Tools for <span class="gradient-text">Modern Minds</span></h2>
+                <p>Powered by AI, designed for humans</p>
+            </div>
+
+            <div class="features-grid-advanced">
+                <!-- Mood Tracker with Mini Preview -->
+                <div class="feature-card-advanced glass-effect" data-aos="fade-up">
+                    <div class="feature-preview">
+                        <div class="mini-chart" id="miniMoodChart"></div>
+                    </div>
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>AI Mood Tracker</h3>
+                    <p>Advanced pattern recognition with predictive analytics</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-chart-line"></i> 92% accuracy</span>
+                        <span><i class="fas fa-clock"></i> Real-time</span>
+                    </div>
+                    <a href="pages/mood-tracker.html" class="feature-link">Try now <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Smart Journal -->
+                <div class="feature-card-advanced glass-effect" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-preview">
+                        <i class="fas fa-microphone voice-input"></i>
+                    </div>
+                    <div class="feature-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3>Voice Journal</h3>
+                    <p>Speech-to-text journaling with sentiment analysis</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-microphone"></i> Voice support</span>
+                        <span><i class="fas fa-smile"></i> Emotion detection</span>
+                    </div>
+                    <a href="pages/journal.html" class="feature-link">Try now <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Anonymous Community -->
+                <div class="feature-card-advanced glass-effect" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-preview">
+                        <div class="chat-preview">
+                            <div class="message">Feeling anxious...</div>
+                            <div class="message response">You're not alone 🤗</div>
+                        </div>
+                    </div>
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Anonymous Community</h3>
+                    <p>Real-time support groups with AI moderation</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-comments"></i> 24/7 active</span>
+                        <span><i class="fas fa-shield-alt"></i> Anonymous</span>
+                    </div>
+                    <a href="pages/community.html" class="feature-link">Join now <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Therapist Connect -->
+                <div class="feature-card-advanced glass-effect" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-preview">
+                        <i class="fas fa-video video-icon"></i>
+                    </div>
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Therapist Connect</h3>
+                    <p>Video sessions with licensed therapists</p>
+                    <div class="feature-stats">
+                        <span><i class="fas fa-video"></i> HD video</span>
+                        <span><i class="fas fa-clock"></i> 30 min sessions</span>
+                    </div>
+                    <a href="pages/therapist-connect.html" class="feature-link">Find therapist <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Community Feed -->
+    <section class="community-feed">
+        <div class="container">
+            <div class="section-header">
+                <h2>Live <span class="gradient-text">Community</span> Feed</h2>
+                <p>Real-time anonymous support from people like you</p>
+            </div>
+
+            <div class="feed-container glass-effect">
+                <div class="feed-header">
+                    <span><i class="fas fa-circle live-dot"></i> 234 people online</span>
+                    <button class="btn-chat" onclick="joinChat()">
+                        <i class="fas fa-comment"></i> Join Discussion
+                    </button>
+                </div>
+                <div class="feed-messages" id="liveFeed">
+                    <!-- Messages populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gamification Section -->
+    <section class="gamification">
+        <div class="container">
+            <div class="achievement-grid">
+                <div class="achievement-card" data-aos="zoom-in">
+                    <i class="fas fa-fire achievement-icon"></i>
+                    <div class="achievement-info">
+                        <h4>Current Streak</h4>
+                        <div class="streak-counter" id="streakCounter">7 days</div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-trophy achievement-icon"></i>
+                    <div class="achievement-info">
+                        <h4>Badges Earned</h4>
+                        <div class="badges-display">
+                            <i class="fas fa-medal" title="7 day streak"></i>
+                            <i class="fas fa-crown" title="Mood Master"></i>
+                            <i class="fas fa-star" title="Journal Expert"></i>
+                            <span>+3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-chart-line achievement-icon"></i>
+                    <div class="achievement-info">
+                        <h4>Next Level</h4>
+                        <div class="level-progress">
+                            <span>Level 4</span>
+                            <span>250/500 XP</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Carousel -->
+    <section class="testimonials-advanced">
+        <div class="container">
+            <div class="section-header">
+                <h2>Real Stories from <span class="gradient-text">Real People</span></h2>
+            </div>
+
+            <div class="testimonials-carousel">
+                <div class="carousel-container" id="testimonialCarousel">
+                    <!-- Testimonials populated by JS -->
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" onclick="prevTestimonial()"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" onclick="nextTestimonial()"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Therapist Spotlight -->
+    <section class="therapist-spotlight">
+        <div class="container">
+            <h2>Featured <span class="gradient-text">Therapists</span></h2>
+            <div class="therapist-grid">
+                <!-- Therapist cards populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/Articles Section -->
+    <section class="blog-section">
+        <div class="container">
+            <h2>Latest in <span class="gradient-text">Mental Wellness</span></h2>
+            <div class="blog-grid" id="blogGrid">
+                <!-- Blog posts populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter with Gamification -->
+    <section class="newsletter-advanced glass-effect">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>Get 100 XP for Subscribing!</h3>
+                <p>Weekly mental wellness tips, exercises, and community highlights</p>
+                <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                    <input type="email" placeholder="Your email address" id="newsletterEmail" required>
+                    <button type="submit" class="btn-primary">
+                        Subscribe <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <p class="form-note">We'll never share your email. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section with Parallax -->
+    <section class="cta-advanced parallax">
+        <div class="container">
+            <h2>Start Your Journey Today</h2>
+            <p>Join 10,000+ people already using MindfulSpace AI</p>
+            <button class="btn btn-primary btn-large pulse-animation" onclick="openModal('signup')">
+                <i class="fas fa-heart"></i>
+                Get Started Free
+            </button>
+            <p class="cta-note">No credit card required • 14-day premium trial</p>
+        </div>
+    </section>
+
+    <!-- Footer with Sitemap -->
+    <footer class="footer-advanced">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-leaf"></i>
+                        <span>MindfulSpace<span class="ai-badge">AI</span></span>
+                    </div>
+                    <p>Advanced AI-powered mental wellness platform for everyone.</p>
+                    <div class="app-downloads">
+                        <a href="#" class="store-badge">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="#" class="store-badge">
+                            <i class="fab fa-google-play"></i>
+                            <span>Google Play</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="security.html">Security</a></li>
+                        <li><a href="updates.html">Updates</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="guides.html">Guides</a></li>
+                        <li><a href="webinars.html">Webinars</a></li>
+                        <li><a href="podcast.html">Podcast</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="crisis.html">Crisis Resources</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms</a></li>
+                        <li><a href="cookies.html">Cookies</a></li>
+                        <li><a href="compliance.html">Compliance</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <p>&copy; <span class="current-year">2024</span> MindfulSpace AI. All rights reserved.</p>
+                <p class="disclaimer">If you're in crisis, please call 988 or text HOME to 741741</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modals with Biometric Option -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content glass-effect">
+            <span class="close" onclick="closeModal('login')">&times;</span>
+            <h2>Welcome Back</h2>
+            
+            <!-- Biometric Login -->
+            <div class="biometric-login" onclick="biometricAuth()">
+                <i class="fas fa-fingerprint"></i>
+                <span>Use Fingerprint / Face ID</span>
+            </div>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group floating-label">
+                    <input type="email" id="loginEmail" required>
+                    <label for="loginEmail">Email</label>
+                </div>
+                <div class="form-group floating-label">
+                    <input type="password" id="loginPassword" required>
+                    <label for="loginPassword">Password</label>
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('loginPassword')"></i>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" onclick="forgotPassword()">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account? <a href="#" onclick="switchModal('signup')">Sign up</a>
+            </p>
+
+            <!-- Social Login -->
+            <div class="social-login">
+                <p>Or continue with</p>
+                <div class="social-icons">
+                    <button onclick="socialLogin('google')" class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button onclick="socialLogin('apple')" class="social-btn apple">
+                        <i class="fab fa-apple"></i>
+                    </button>
+                    <button onclick="socialLogin('facebook')" class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="signupModal">
+        <div class="modal-content glass-effect">
+            <span class="close" onclick="closeModal('signup')">&times;</span>
+            <h2>Create Account</h2>
+            <p class="modal-subtitle">Start your journey to better mental health</p>
+
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group floating-label">
+                    <input type="text" id="signupName" required>
+                    <label for="signupName">Full Name</label>
+                </div>
+                <div class="form-group floating-label">
+                    <input type="email" id="signupEmail" required>
+                    <label for="signupEmail">Email</label>
+                </div>
+                <div class="form-group floating-label">
+                    <input type="password" id="signupPassword" required>
+                    <label for="signupPassword">Password</label>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar"></div>
+                    </div>
+                </div>
+
+                <div class="terms-agreement">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and 
+                        <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account? <a href="#" onclick="switchModal('login')">Login</a>
+            </p>
+
+            <div class="social-login">
+                <p>Or sign up with</p>
+                <div class="social-icons">
+                    <button onclick="socialLogin('google')" class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button onclick="socialLogin('apple')" class="social-btn apple">
+                        <i class="fab fa-apple"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-content emergency-content">
+            <span class="close" onclick="closeEmergencyModal()">&times;</span>
+            <i class="fas fa-exclamation-triangle emergency-icon"></i>
+            <h2>Need Immediate Help?</h2>
+            <p>You're not alone. Help is available 24/7.</p>
+            
+            <div class="emergency-numbers">
+                <div class="emergency-card" onclick="callNumber('988')">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h3>988</h3>
+                        <p>Suicide & Crisis Lifeline</p>
+                    </div>
+                </div>
+                <div class="emergency-card" onclick="callNumber('9152987821')">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h3>9152987821</h3>
+                        <p>iCALL (TISS)</p>
+                    </div>
+                </div>
+                <div class="emergency-card" onclick="callNumber('18005990019')">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h3>1800-599-0019</h3>
+                        <p>KIRAN Helpline</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emergency-actions">
+                <button class="btn-emergency" onclick="startChat()">
+                    <i class="fas fa-comment"></i> Chat Now
+                </button>
+                <button class="btn-emergency" onclick="findLocation()">
+                    <i class="fas fa-map-marker-alt"></i> Find Help Near Me
+                </button>
+            </div>
+
+            <p class="emergency-note">All calls are confidential and free</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/ai-suggestions.js"></script>
+    
+    <!-- Service Worker for PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker error:', err));
+        }
+    </script>
+</body>
+</html>

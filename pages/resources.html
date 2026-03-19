@@ -1,0 +1,1616 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - MindfulSpace AI</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .resources-page {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: var(--background-light);
+        }
+
+        .resources-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .resources-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .resources-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .emergency-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        .emergency-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .emergency-header i {
+            font-size: 3rem;
+            animation: heart-beat 1.5s infinite;
+        }
+
+        .emergency-header h2 {
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .helplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .helpline-card {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .helpline-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.3);
+        }
+
+        .helpline-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .helpline-card .phone-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+        }
+
+        .crisis-text-line {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: var(--radius-md);
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Quick Tools */
+        .tools-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tool-card {
+            background: var(--glass-bg);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: var(--primary-light);
+        }
+
+        .tool-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .tool-card:hover i {
+            color: white;
+        }
+
+        /* Resource Categories */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .resource-category {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: var(--radius-md);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .resource-list li:hover {
+            transform: translateX(5px);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .resource-list a {
+            text-decoration: none;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .resource-list li:hover a {
+            color: white;
+        }
+
+        .resource-list i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+
+        .resource-list li:hover i {
+            color: white;
+        }
+
+        /* Articles Section */
+        .articles-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .article-card {
+            background: var(--glass-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .article-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-image i {
+            font-size: 4rem;
+            color: rgba(255,255,255,0.5);
+            transition: all 0.3s;
+        }
+
+        .article-card:hover .article-image i {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .article-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Videos Section */
+        .videos-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-card {
+            cursor: pointer;
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .play-button {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .play-button i {
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .video-card:hover .play-button {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.5);
+        }
+
+        .video-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-dark);
+        }
+
+        .video-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Podcast Section */
+        .podcast-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .podcast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .podcast-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .podcast-card:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .podcast-card i {
+            font-size: 2rem;
+        }
+
+        .podcast-info h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .podcast-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Books Section */
+        .books-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .book-card {
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-cover {
+            width: 100%;
+            aspect-ratio: 2/3;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-cover i {
+            font-size: 3rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .book-card h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .book-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .book-rating {
+            color: gold;
+        }
+
+        /* Apps Section */
+        .apps-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .app-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app-icon i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .app-info h4 {
+            margin-bottom: 0.3rem;
+        }
+
+        .app-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Crisis Centers Map */
+        .map-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .map-container {
+            height: 400px;
+            background: var(--glass-bg);
+            border-radius: var(--radius-lg);
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            text-align: center;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .find-center-btn {
+            padding: 1rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .find-center-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Workshops Section */
+        .workshops-section {
+            background: linear-gradient(135deg, var(--accent-1), var(--primary-color));
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .workshops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .workshop-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .workshop-date {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .workshop-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .workshop-card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .workshop-btn {
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .workshop-btn:hover {
+            transform: translateX(5px);
+        }
+
+        /* Disclaimer */
+        .disclaimer-box {
+            background: #fff3cd;
+            border: 2px solid #ffeeba;
+            color: #856404;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        [data-theme="dark"] .disclaimer-box {
+            background: #2d2d2d;
+            border-color: #856404;
+            color: #ffd966;
+        }
+
+        .disclaimer-box i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            z-index: 99;
+        }
+
+        .quick-action-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .quick-action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .quick-action-btn.emergency {
+            background: var(--danger);
+            animation: pulse 2s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .helplines-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .emergency-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>MindfulSpace<span class="ai-badge">AI</span></span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="mood-tracker.html">Mood Tracker</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="resources.html" class="active">Resources</a></li>
+                <li><a href="therapist-connect.html">Therapist</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="theme-switcher">
+                    <button onclick="cycleTheme()" class="theme-btn">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                </div>
+                <div class="user-menu" id="userMenu">
+                    <img src="../assets/images/default-avatar.png" alt="User" class="user-avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <button class="quick-action-btn emergency" onclick="openEmergencyModal()" title="Emergency Help">
+            <i class="fas fa-exclamation-triangle"></i>
+        </button>
+        <button class="quick-action-btn" onclick="openBreathingExercise()" title="Breathing Exercise">
+            <i class="fas fa-lungs"></i>
+        </button>
+        <button class="quick-action-btn" onclick="openGrounding()" title="Grounding Technique">
+            <i class="fas fa-tree"></i>
+        </button>
+    </div>
+
+    <div class="resources-page">
+        <div class="resources-container">
+            <div class="resources-header">
+                <h1>Mental Health Resources</h1>
+                <p class="ai-badge-large">
+                    <i class="fas fa-hand-holding-heart"></i> Comprehensive Support & Tools
+                </p>
+            </div>
+
+            <!-- Emergency Banner -->
+            <div class="emergency-banner" id="emergencyBanner">
+                <div class="emergency-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>Need Immediate Help?</h2>
+                </div>
+                <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">You are not alone. Help is available 24/7.</p>
+                
+                <div class="helplines-grid">
+                    <!-- KIRAN -->
+                    <div class="helpline-card" onclick="callNumber('18005990019')">
+                        <i class="fas fa-phone-alt"></i>
+                        <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🇮🇳 KIRAN</div>
+                        <div class="phone-number">1800-599-0019</div>
+                        <div>24/7 | Free | Govt of India</div>
+                    </div>
+
+                    <!-- iCALL -->
+                    <div class="helpline-card" onclick="callNumber('9152987821')">
+                        <i class="fas fa-phone-alt"></i>
+                        <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">📞 iCALL</div>
+                        <div class="phone-number">9152987821</div>
+                        <div>Mon-Sat, 8 AM - 10 PM</div>
+                    </div>
+
+                    <!-- Snehi -->
+                    <div class="helpline-card" onclick="callNumber('912225294949')">
+                        <i class="fas fa-phone-alt"></i>
+                        <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🤝 Snehi</div>
+                        <div class="phone-number">91-22-25294949</div>
+                        <div>24/7 Emotional Support</div>
+                    </div>
+
+                    <!-- National Emergency -->
+                    <div class="helpline-card" onclick="callNumber('112')">
+                        <i class="fas fa-phone-alt"></i>
+                        <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🚨 Emergency</div>
+                        <div class="phone-number">112</div>
+                        <div>Police | Ambulance | Fire</div>
+                    </div>
+
+                    <!-- Vandrevala Foundation -->
+                    <div class="helpline-card" onclick="callNumber('18602662345')">
+                        <i class="fas fa-phone-alt"></i>
+                        <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">💚 Vandrevala</div>
+                        <div class="phone-number">1860-266-2345</div>
+                        <div>24/7 Mental Health Support</div>
+                    </div>
+
+                    <!-- AASRA -->
+                    <div class="helpline-card" onclick="callNumber('9820466726')">
+                        <i class="fas fa-phone-alt"></i>
+                        <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🤲 AASRA</div>
+                        <div class="phone-number">9820466726</div>
+                        <div>24/7 Suicide Prevention</div>
+                    </div>
+                </div>
+
+                <div class="crisis-text-line">
+                    <i class="fas fa-comment"></i> Crisis Text Line: <strong>Text HOME to 741741</strong> (24/7)
+                </div>
+                <div class="crisis-text-line" style="margin-top: 0.5rem;">
+                    <i class="fas fa-comment"></i> WhatsApp Support: <strong>+91 98611 37200</strong> (iCALL)
+                </div>
+            </div>
+
+            <!-- Quick Tools -->
+            <div class="tools-section">
+                <h2><i class="fas fa-tools"></i> Quick Tools</h2>
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="openBreathingExercise()">
+                        <i class="fas fa-lungs"></i>
+                        <h3>Breathing Exercise</h3>
+                        <p>4-7-8 calming technique</p>
+                    </div>
+                    <div class="tool-card" onclick="openGrounding()">
+                        <i class="fas fa-tree"></i>
+                        <h3>Grounding Technique</h3>
+                        <p>5-4-3-2-1 method</p>
+                    </div>
+                    <div class="tool-card" onclick="openMeditation()">
+                        <i class="fas fa-brain"></i>
+                        <h3>Guided Meditation</h3>
+                        <p>5-minute mindfulness</p>
+                    </div>
+                    <div class="tool-card" onclick="openGratitude()">
+                        <i class="fas fa-heart"></i>
+                        <h3>Gratitude Journal</h3>
+                        <p>Write what you're grateful for</p>
+                    </div>
+                    <div class="tool-card" onclick="openSleepAid()">
+                        <i class="fas fa-moon"></i>
+                        <h3>Sleep Aid</h3>
+                        <p>Bedtime stories & sounds</p>
+                    </div>
+                    <div class="tool-card" onclick="openMoodBooster()">
+                        <i class="fas fa-smile"></i>
+                        <h3>Mood Booster</h3>
+                        <p>Quick happiness tips</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resource Categories -->
+            <div class="resources-grid">
+                <!-- Helplines Category -->
+                <div class="resource-category">
+                    <div class="category-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h2>Helplines</h2>
+                    <ul class="resource-list">
+                        <li onclick="callNumber('18005990019')">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>KIRAN Mental Health Helpline</strong>
+                                <br>1800-599-0019 (24/7, Govt of India)
+                            </div>
+                        </li>
+                        <li onclick="callNumber('9152987821')">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>iCALL (TISS)</strong>
+                                <br>9152987821 (Mon-Sat, 8AM-10PM)
+                            </div>
+                        </li>
+                        <li onclick="callNumber('18602662345')">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Vandrevala Foundation</strong>
+                                <br>1860-266-2345 (24/7)
+                            </div>
+                        </li>
+                        <li onclick="callNumber('9820466726')">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>AASRA</strong>
+                                <br>9820466726 (24/7)
+                            </div>
+                        </li>
+                        <li onclick="callNumber('18002333330')">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>COOJ Mental Health</strong>
+                                <br>1800-233-3330 (Goa)
+                            </div>
+                        </li>
+                        <li onclick="callNumber('7676602602')">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Samaritans Mumbai</strong>
+                                <br>7676602602 (5 PM-8 PM)
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Support Groups -->
+                <div class="resource-category">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2>Support Groups</h2>
+                    <ul class="resource-list">
+                        <li onclick="joinSupportGroup('anxiety')">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <strong>Anxiety & Depression Support</strong>
+                                <br>Weekly online meetings · Free
+                            </div>
+                        </li>
+                        <li onclick="joinSupportGroup('grief')">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <strong>Grief Support Group</strong>
+                                <br>Find comfort with others
+                            </div>
+                        </li>
+                        <li onclick="joinSupportGroup('lgbtq')">
+                            <i class="fas fa-rainbow"></i>
+                            <div>
+                                <strong>LGBTQ+ Support</strong>
+                                <br>Safe space for everyone
+                            </div>
+                        </li>
+                        <li onclick="joinSupportGroup('bipolar')">
+                            <i class="fas fa-balance-scale"></i>
+                            <div>
+                                <strong>Bipolar Support</strong>
+                                <br>Monthly meetings
+                            </div>
+                        </li>
+                        <li onclick="joinSupportGroup('ptsd')">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <strong>PTSD Support</strong>
+                                <br>Trauma-informed care
+                            </div>
+                        </li>
+                        <li onclick="joinSupportGroup('addiction')">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <div>
+                                <strong>Addiction Recovery</strong>
+                                <br>12-step program
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Educational Resources -->
+                <div class="resource-category">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2>Educational Resources</h2>
+                    <ul class="resource-list">
+                        <li onclick="openArticle('anxiety')">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <strong>Understanding Anxiety</strong>
+                                <br>Symptoms, causes & coping
+                            </div>
+                        </li>
+                        <li onclick="openArticle('depression')">
+                            <i class="fas fa-cloud-rain"></i>
+                            <div>
+                                <strong>Managing Depression</strong>
+                                <br>Treatment options & support
+                            </div>
+                        </li>
+                        <li onclick="openArticle('stress')">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <strong>Stress Management</strong>
+                                <br>Practical techniques
+                            </div>
+                        </li>
+                        <li onclick="openArticle('sleep')">
+                            <i class="fas fa-bed"></i>
+                            <div>
+                                <strong>Sleep Hygiene</strong>
+                                <br>Better sleep for mental health
+                            </div>
+                        </li>
+                        <li onclick="openArticle('mindfulness')">
+                            <i class="fas fa-spa"></i>
+                            <div>
+                                <strong>Mindfulness Guide</strong>
+                                <br>Daily practice guide
+                            </div>
+                        </li>
+                        <li onclick="openArticle('nutrition')">
+                            <i class="fas fa-apple-alt"></i>
+                            <div>
+                                <strong>Nutrition & Mood</strong>
+                                <br>Foods that help
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Articles Section -->
+            <div class="articles-section">
+                <h2><i class="fas fa-newspaper"></i> Latest Articles</h2>
+                <div class="articles-grid">
+                    <div class="article-card" onclick="openArticle('mindfulness-practices')">
+                        <div class="article-image">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div class="article-content">
+                            <h3>10 Mindfulness Practices for Daily Life</h3>
+                            <p>Simple ways to stay present and reduce stress throughout your day.</p>
+                            <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="article-card" onclick="openArticle('anxiety-guide')">
+                        <div class="article-image">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="article-content">
+                            <h3>Understanding and Managing Anxiety</h3>
+                            <p>Learn to recognize anxiety triggers and develop coping strategies.</p>
+                            <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="article-card" onclick="openArticle('self-care')">
+                        <div class="article-image">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="article-content">
+                            <h3>Building a Self-Care Routine That Works</h3>
+                            <p>Create sustainable self-care practices that fit your lifestyle.</p>
+                            <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="article-card" onclick="openArticle('relationship')">
+                        <div class="article-image">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="article-content">
+                            <h3>Healthy Relationships & Boundaries</h3>
+                            <p>Guide to maintaining healthy relationships and setting boundaries.</p>
+                            <span class="read-more">Read More <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videos Section -->
+            <div class="videos-section">
+                <h2><i class="fas fa-video"></i> Guided Videos</h2>
+                <div class="videos-grid">
+                    <div class="video-card" onclick="playVideo('breathing')">
+                        <div class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <h3>5-Minute Breathing Exercise</h3>
+                        <p>Calm your mind quickly</p>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('meditation')">
+                        <div class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <h3>Morning Meditation</h3>
+                        <p>Start your day right</p>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('yoga')">
+                        <div class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <h3>Gentle Yoga for Stress</h3>
+                        <p>10-minute flow</p>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('sleep')">
+                        <div class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <h3>Sleep Meditation</h3>
+                        <p>For peaceful rest</p>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('anxiety')">
+                        <div class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <h3>Anxiety Relief</h3>
+                        <p>15-minute guided session</p>
+                    </div>
+
+                    <div class="video-card" onclick="playVideo('gratitude')">
+                        <div class="video-thumbnail">
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <h3>Gratitude Meditation</h3>
+                        <p>Cultivate appreciation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Podcast Section -->
+            <div class="podcast-section">
+                <h2><i class="fas fa-podcast"></i> Mental Health Podcasts</h2>
+                <div class="podcast-grid">
+                    <div class="podcast-card" onclick="openPodcast('therapy-chat')">
+                        <i class="fas fa-headphones"></i>
+                        <div class="podcast-info">
+                            <h4>Therapy Chat</h4>
+                            <p>with Laura Reagan · Weekly</p>
+                        </div>
+                    </div>
+                    <div class="podcast-card" onclick="openPodcast('mental-illness-happy')">
+                        <i class="fas fa-headphones"></i>
+                        <div class="podcast-info">
+                            <h4>Mental Illness Happy Hour</h4>
+                            <p>Comedians & artists</p>
+                        </div>
+                    </div>
+                    <div class="podcast-card" onclick="openPodcast('happier')">
+                        <i class="fas fa-headphones"></i>
+                        <div class="podcast-info">
+                            <h4>Happier with Gretchen Rubin</h4>
+                            <p>Happiness & habits</p>
+                        </div>
+                    </div>
+                    <div class="podcast-card" onclick="openPodcast('feel-better')">
+                        <i class="fas fa-headphones"></i>
+                        <div class="podcast-info">
+                            <h4>Feel Better, Live More</h4>
+                            <p>Dr. Rangan Chatterjee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Books Section -->
+            <div class="books-section">
+                <h2><i class="fas fa-book"></i> Recommended Books</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="openBook('feeling-good')">
+                        <div class="book-cover">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Feeling Good</h4>
+                        <p>David Burns</p>
+                        <div class="book-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="openBook('power-of-now')">
+                        <div class="book-cover">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>The Power of Now</h4>
+                        <p>Eckhart Tolle</p>
+                        <div class="book-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="openBook('anxiety-phobia')">
+                        <div class="book-cover">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>The Anxiety & Phobia Workbook</h4>
+                        <p>Edmund Bourne</p>
+                        <div class="book-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="book-card" onclick="openBook('daring-greatly')">
+                        <div class="book-cover">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Daring Greatly</h4>
+                        <p>Brené Brown</p>
+                        <div class="book-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apps Section -->
+            <div class="apps-section">
+                <h2><i class="fas fa-mobile-alt"></i> Recommended Apps</h2>
+                <div class="apps-grid">
+                    <div class="app-card" onclick="openAppStore('headspace')">
+                        <div class="app-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="app-info">
+                            <h4>Headspace</h4>
+                            <p>Meditation & Mindfulness</p>
+                            <small>Free trial available</small>
+                        </div>
+                    </div>
+                    <div class="app-card" onclick="openAppStore('calm')">
+                        <div class="app-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="app-info">
+                            <h4>Calm</h4>
+                            <p>Sleep, Meditation, Relax</p>
+                            <small>Free trial available</small>
+                        </div>
+                    </div>
+                    <div class="app-card" onclick="openAppStore('betterhelp')">
+                        <div class="app-icon">
+                            <i class="fas fa-comment"></i>
+                        </div>
+                        <div class="app-info">
+                            <h4>BetterHelp</h4>
+                            <p>Online Therapy</p>
+                            <small>Licensed therapists</small>
+                        </div>
+                    </div>
+                    <div class="app-card" onclick="openAppStore('daylio')">
+                        <div class="app-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="app-info">
+                            <h4>Daylio</h4>
+                            <p>Mood Tracker</p>
+                            <small>Free version</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crisis Centers Map -->
+            <div class="map-section">
+                <h2><i class="fas fa-map-marked-alt"></i> Find Help Near You</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <h3>Interactive Map</h3>
+                        <p>Click below to find mental health services in your area</p>
+                        <button class="find-center-btn" onclick="findNearbyCenters()">
+                            <i class="fas fa-search-location"></i> Find Centers Near Me
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workshops & Events -->
+            <div class="workshops-section">
+                <h2><i class="fas fa-calendar-alt"></i> Upcoming Workshops</h2>
+                <div class="workshops-grid">
+                    <div class="workshop-card" onclick="registerWorkshop('mindfulness')">
+                        <span class="workshop-date">📅 March 15, 2024</span>
+                        <h4>Mindfulness for Beginners</h4>
+                        <p>Learn the basics of mindfulness meditation</p>
+                        <button class="workshop-btn">Register Free</button>
+                    </div>
+                    <div class="workshop-card" onclick="registerWorkshop('anxiety')">
+                        <span class="workshop-date">📅 March 20, 2024</span>
+                        <h4>Anxiety Management Workshop</h4>
+                        <p>Practical tools for anxiety relief</p>
+                        <button class="workshop-btn">Register Free</button>
+                    </div>
+                    <div class="workshop-card" onclick="registerWorkshop('stress')">
+                        <span class="workshop-date">📅 March 25, 2024</span>
+                        <h4>Stress Reduction Techniques</h4>
+                        <p>Evidence-based stress management</p>
+                        <button class="workshop-btn">Register Free</button>
+                    </div>
+                    <div class="workshop-card" onclick="registerWorkshop('sleep')">
+                        <span class="workshop-date">📅 March 28, 2024</span>
+                        <h4>Better Sleep Workshop</h4>
+                        <p>Improve your sleep naturally</p>
+                        <button class="workshop-btn">Register Free</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="disclaimer-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>⚠️ Important Disclaimer</h3>
+                <p style="font-size: 1rem;">This platform is a student project for educational purposes and is NOT a substitute for professional medical advice, diagnosis, or treatment. If you are in immediate danger or experiencing a mental health emergency, please contact emergency services (112) or a verified helpline immediately.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-content emergency-content">
+            <span class="close" onclick="closeEmergencyModal()">&times;</span>
+            <i class="fas fa-exclamation-triangle emergency-icon"></i>
+            <h2>Need Immediate Help?</h2>
+            <p>You're not alone. Help is available 24/7.</p>
+            
+            <div class="emergency-numbers" style="margin: 2rem 0;">
+                <div class="emergency-card" onclick="callNumber('18005990019')">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h3>1800-599-0019</h3>
+                        <p>KIRAN - Govt of India</p>
+                    </div>
+                </div>
+                <div class="emergency-card" onclick="callNumber('9152987821')">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h3>9152987821</h3>
+                        <p>iCALL (TISS)</p>
+                    </div>
+                </div>
+                <div class="emergency-card" onclick="callNumber('112')">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h3>112</h3>
+                        <p>National Emergency</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emergency-actions">
+                <button class="btn-emergency" onclick="startChat()">
+                    <i class="fas fa-comment"></i> Chat Now
+                </button>
+                <button class="btn-emergency" onclick="findNearbyCenters()">
+                    <i class="fas fa-map-marker-alt"></i> Find Help Near Me
+                </button>
+            </div>
+
+            <p class="emergency-note">All calls are confidential and free</p>
+        </div>
+    </div>
+
+    <!-- Breathing Exercise Modal -->
+    <div class="modal" id="breathingModal">
+        <div class="modal-content" style="max-width: 500px; text-align: center;">
+            <span class="close" onclick="closeBreathingModal()">&times;</span>
+            <h2>4-7-8 Breathing Exercise</h2>
+            <div class="breathing-circle" id="breathingCircle">
+                Inhale
+            </div>
+            <p id="breathingInstruction">Breathe in for 4 seconds</p>
+            <button class="btn btn-primary" onclick="startBreathing()" id="breathingBtn">Start Exercise</button>
+        </div>
+    </div>
+
+    <!-- Grounding Modal -->
+    <div class="modal" id="groundingModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGroundingModal()">&times;</span>
+            <h2>5-4-3-2-1 Grounding Technique</h2>
+            <p style="margin: 1rem 0;">Find 5 things you can:</p>
+            <ul class="grounding-list">
+                <li class="grounding-item">
+                    <strong>👀 SEE</strong> - Name 5 things you can see
+                </li>
+                <li class="grounding-item">
+                    <strong>🤚 TOUCH</strong> - Name 4 things you can touch
+                </li>
+                <li class="grounding-item">
+                    <strong>👂 HEAR</strong> - Name 3 things you can hear
+                </li>
+                <li class="grounding-item">
+                    <strong>👃 SMELL</strong> - Name 2 things you can smell
+                </li>
+                <li class="grounding-item">
+                    <strong>😋 TASTE</strong> - Name 1 thing you can taste
+                </li>
+            </ul>
+            <button class="btn btn-primary btn-full" onclick="closeGroundingModal()">I feel more grounded</button>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Resources specific JavaScript
+        let breathingInterval;
+        let breathingState = 'inhale';
+
+        function callNumber(number) {
+            window.location.href = `tel:${number}`;
+        }
+
+        function openEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'flex';
+        }
+
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'none';
+        }
+
+        function openBreathingExercise() {
+            document.getElementById('breathingModal').style.display = 'flex';
+        }
+
+        function closeBreathingModal() {
+            document.getElementById('breathingModal').style.display = 'none';
+            clearInterval(breathingInterval);
+            resetBreathingExercise();
+        }
+
+        function resetBreathingExercise() {
+            const circle = document.getElementById('breathingCircle');
+            const instruction = document.getElementById('breathingInstruction');
+            const btn = document.getElementById('breathingBtn');
+            
+            if (circle) {
+                circle.style.transform = 'scale(1)';
+                circle.textContent = 'Inhale';
+            }
+            if (instruction) {
+                instruction.textContent = 'Breathe in for 4 seconds';
+            }
+            if (btn) {
+                btn.textContent = 'Start Exercise';
+            }
+            breathingState = 'inhale';
+        }
+
+        function startBreathing() {
+            const circle = document.getElementById('breathingCircle');
+            const instruction = document.getElementById('breathingInstruction');
+            const btn = document.getElementById('breathingBtn');
+            
+            btn.textContent = 'Exercise Running';
+            
+            breathingInterval = setInterval(() => {
+                if (breathingState === 'inhale') {
+                    circle.style.transform = 'scale(1.5)';
+                    circle.textContent = 'Hold';
+                    instruction.textContent = 'Hold for 7 seconds';
+                    breathingState = 'hold';
+                } else if (breathingState === 'hold') {
+                    circle.style.transform = 'scale(1)';
+                    circle.textContent = 'Exhale';
+                    instruction.textContent = 'Exhale for 8 seconds';
+                    breathingState = 'exhale';
+                } else {
+                    circle.style.transform = 'scale(1)';
+                    circle.textContent = 'Inhale';
+                    instruction.textContent = 'Breathe in for 4 seconds';
+                    breathingState = 'inhale';
+                }
+            }, 4000);
+        }
+
+        function openGrounding() {
+            document.getElementById('groundingModal').style.display = 'flex';
+        }
+
+        function closeGroundingModal() {
+            document.getElementById('groundingModal').style.display = 'none';
+        }
+
+        function openMeditation() {
+            showNotification('Find a quiet space. Focus on your breath for 5 minutes.', 'info');
+        }
+
+        function openGratitude() {
+            const gratitude = prompt('What are you grateful for today?');
+            if (gratitude) {
+                let gratitudes = JSON.parse(localStorage.getItem('mindfulspace_gratitudes')) || [];
+                gratitudes.push({
+                    text: gratitude,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('mindfulspace_gratitudes', JSON.stringify(gratitudes));
+                showNotification('Thank you for sharing! 🙏', 'success');
+            }
+        }
+
+        function openSleepAid() {
+            playVideo('sleep');
+        }
+
+        function openMoodBooster() {
+            showNotification('Try these mood boosters: Call a friend, go for a walk, listen to music, or exercise!', 'info');
+        }
+
+        function joinSupportGroup(type) {
+            showNotification(`You've been added to the ${type} support group. Check your email for details.`, 'success');
+        }
+
+        function openArticle(article) {
+            window.open(`https://www.nimh.nih.gov/health/topics/${article}`, '_blank');
+        }
+
+        function playVideo(type) {
+            const videos = {
+                breathing: 'https://www.youtube.com/watch?v=inpok4MKVLM',
+                meditation: 'https://www.youtube.com/watch?v=ZToicYcHIOU',
+                yoga: 'https://www.youtube.com/watch?v=4pKly2JojMw',
+                sleep: 'https://www.youtube.com/watch?v=1a2GT3K4QHQ',
+                anxiety: 'https://www.youtube.com/watch?v=O-6f5wQXSu8',
+                gratitude: 'https://www.youtube.com/watch?v=WPPPFqsECz0'
+            };
+            
+            window.open(videos[type], '_blank');
+            showNotification('Opening video in new tab', 'info');
+        }
+
+        function openPodcast(podcast) {
+            window.open(`https://open.spotify.com/search/${podcast}`, '_blank');
+        }
+
+        function openBook(book) {
+            window.open(`https://www.goodreads.com/search?q=${book}`, '_blank');
+        }
+
+        function openAppStore(app) {
+            if (app === 'headspace') {
+                window.open('https://www.headspace.com', '_blank');
+            } else if (app === 'calm') {
+                window.open('https://www.calm.com', '_blank');
+            } else if (app === 'betterhelp') {
+                window.open('https://www.betterhelp.com', '_blank');
+            } else if (app === 'daylio') {
+                window.open('https://daylio.net', '_blank');
+            }
+        }
+
+        function findNearbyCenters() {
+            if (navigator.geolocation) {
+                showNotification('Finding centers near you...', 'info');
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const { latitude, longitude } = position.coords;
+                        window.open(`https://www.google.com/maps/search/mental+health+clinic+therapist/@${latitude},${longitude},12z`);
+                    },
+                    (error) => {
+                        showNotification('Please enable location to find nearby centers', 'error');
+                    }
+                );
+            } else {
+                showNotification('Geolocation not supported', 'error');
+            }
+        }
+
+        function registerWorkshop(workshop) {
+            showNotification(`You've registered for the ${workshop} workshop! Check your email for details.`, 'success');
+        }
+
+        function startChat() {
+            window.location.href = 'community.html';
+        }
+
+        function showNotification(message, type = 'info') {
+            if (typeof NotificationSystem !== 'undefined') {
+                NotificationSystem.show(message, type);
+            } else {
+                alert(message);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1177 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Journal - MindfulSpace</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .journal-page {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: var(--background-light);
+        }
+
+        .journal-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .journal-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .journal-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .voice-input-section {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .voice-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .voice-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .voice-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .voice-btn.listening {
+            animation: pulse 1s infinite;
+            background: var(--danger);
+        }
+
+        .voice-status {
+            flex: 1;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: var(--radius-md);
+            color: var(--text-dark);
+        }
+
+        .voice-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 30px;
+        }
+
+        .voice-wave span {
+            width: 3px;
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 3px;
+            animation: wave 0.5s ease-in-out infinite;
+        }
+
+        .voice-wave span:nth-child(2) { animation-delay: 0.1s; }
+        .voice-wave span:nth-child(3) { animation-delay: 0.2s; }
+        .voice-wave span:nth-child(4) { animation-delay: 0.3s; }
+        .voice-wave span:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1); }
+        }
+
+        .journal-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .entry-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .entry-tools {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 0.5rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tool-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tool-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .entry-title {
+            margin-bottom: 1.5rem;
+        }
+
+        .entry-title input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            background: var(--bg-primary);
+            color: var(--text-dark);
+        }
+
+        .entry-content {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .entry-content textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 300px;
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .word-count {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: var(--glass-bg);
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .sentiment-indicator {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+        }
+
+        .sentiment-icon {
+            font-size: 2rem;
+        }
+
+        .sentiment-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--border-color);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .sentiment-progress {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .sentiment-progress.positive { background: var(--success); }
+        .sentiment-progress.neutral { background: var(--warning); }
+        .sentiment-progress.negative { background: var(--danger); }
+
+        .tags-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .tags-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-primary);
+        }
+
+        .tag {
+            background: var(--primary-light);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tag i {
+            cursor: pointer;
+        }
+
+        .tag i:hover {
+            opacity: 0.8;
+        }
+
+        .tags-input input {
+            border: none;
+            outline: none;
+            flex: 1;
+            padding: 0.3rem;
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .mood-option {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mood-option:hover,
+        .mood-option.selected {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .save-entry-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .entries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .journal-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .journal-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .journal-card.sentiment-positive { border-left-color: var(--success); }
+        .journal-card.sentiment-neutral { border-left-color: var(--warning); }
+        .journal-card.sentiment-negative { border-left-color: var(--danger); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-date {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .card-preview {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            max-height: 100px;
+            overflow: hidden;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-tag {
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary-color);
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-mood {
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .card-actions i {
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        .card-actions i:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .ai-insights-panel {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.5rem;
+        }
+
+        .search-section {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            background: var(--bg-primary);
+            color: var(--text-dark);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            background: var(--bg-primary);
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .export-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .entries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .voice-controls {
+                flex-direction: column;
+            }
+            
+            .voice-btn {
+                width: 100%;
+                border-radius: var(--radius-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-leaf"></i>
+                <span>MindfulSpace<span class="ai-badge">AI</span></span>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="mood-tracker.html">Mood Tracker</a></li>
+                <li><a href="journal.html" class="active">Journal</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="therapist-connect.html">Therapist</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="theme-switcher">
+                    <button onclick="cycleTheme()" class="theme-btn">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                </div>
+                <div class="user-menu" id="userMenu">
+                    <img src="../assets/images/default-avatar.png" alt="User" class="user-avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="journal-page">
+        <div class="journal-container">
+            <div class="journal-header">
+                <h1>AI Journal</h1>
+                <p class="ai-badge-large">
+                    <i class="fas fa-microphone"></i> Voice-Enabled | Sentiment Analysis
+                </p>
+            </div>
+
+            <!-- Journal Stats -->
+            <div class="journal-stats">
+                <div class="stat-card">
+                    <i class="fas fa-pen"></i>
+                    <div class="stat-number" id="totalEntries">0</div>
+                    <div class="stat-label">Total Entries</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-heart"></i>
+                    <div class="stat-number" id="avgSentiment">0</div>
+                    <div class="stat-label">Avg Sentiment</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-fire"></i>
+                    <div class="stat-number" id="writingStreak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-font"></i>
+                    <div class="stat-number" id="totalWords">0</div>
+                    <div class="stat-label">Total Words</div>
+                </div>
+            </div>
+
+            <!-- Voice Input Section -->
+            <div class="voice-input-section">
+                <div class="voice-controls">
+                    <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceInput()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <div class="voice-status" id="voiceStatus">
+                        <span>Click the microphone to start voice input</span>
+                    </div>
+                </div>
+                <div class="voice-wave" id="voiceWave" style="display: none;">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- AI Insights Panel -->
+            <div class="ai-insights-panel" id="aiInsights" style="display: none;">
+                <h3><i class="fas fa-robot"></i> AI Insights</h3>
+                <div id="insightsList"></div>
+            </div>
+
+            <!-- New Entry Card -->
+            <div class="entry-card">
+                <h2 style="margin-bottom: 1.5rem;">Write New Entry</h2>
+
+                <div class="entry-tools">
+                    <button class="tool-btn" onclick="toggleBold()" id="boldBtn">
+                        <i class="fas fa-bold"></i> Bold
+                    </button>
+                    <button class="tool-btn" onclick="toggleItalic()" id="italicBtn">
+                        <i class="fas fa-italic"></i> Italic
+                    </button>
+                    <button class="tool-btn" onclick="toggleList()" id="listBtn">
+                        <i class="fas fa-list"></i> List
+                    </button>
+                    <button class="tool-btn" onclick="clearFormatting()">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+                
+                <div class="entry-title">
+                    <input type="text" id="entryTitle" placeholder="Entry title...">
+                </div>
+
+                <div class="entry-content">
+                    <textarea id="entryContent" placeholder="How are you feeling today? What's on your mind?" oninput="analyzeSentiment()"></textarea>
+                    <div class="word-count" id="wordCount">0 words</div>
+                </div>
+
+                <!-- Sentiment Analysis -->
+                <div class="sentiment-indicator" id="sentimentIndicator" style="display: none;">
+                    <div class="sentiment-icon" id="sentimentIcon">😐</div>
+                    <div class="sentiment-bar">
+                        <div class="sentiment-progress" id="sentimentProgress" style="width: 0%"></div>
+                    </div>
+                    <span id="sentimentLabel">Neutral</span>
+                </div>
+
+                <div class="tags-section">
+                    <h3>Tags</h3>
+                    <div class="tags-input">
+                        <div class="tags-list" id="tagsList"></div>
+                        <input type="text" id="tagInput" placeholder="Add tag and press Enter" onkeypress="handleTagKeypress(event)">
+                    </div>
+                </div>
+
+                <div class="mood-selector">
+                    <span class="mood-option" data-mood="happy">😊 Happy</span>
+                    <span class="mood-option" data-mood="calm">😌 Calm</span>
+                    <span class="mood-option" data-mood="anxious">😰 Anxious</span>
+                    <span class="mood-option" data-mood="sad">😔 Sad</span>
+                    <span class="mood-option" data-mood="grateful">🙏 Grateful</span>
+                    <span class="mood-option" data-mood="stressed">😫 Stressed</span>
+                </div>
+
+                <button class="save-entry-btn" onclick="saveJournalEntry()">
+                    <i class="fas fa-save"></i> Save Entry
+                </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search entries..." onkeyup="searchEntries()">
+                </div>
+                <button class="filter-btn" onclick="filterBySentiment('all')" id="filterAll">All</button>
+                <button class="filter-btn" onclick="filterBySentiment('positive')" id="filterPositive">😊 Positive</button>
+                <button class="filter-btn" onclick="filterBySentiment('neutral')" id="filterNeutral">😐 Neutral</button>
+                <button class="filter-btn" onclick="filterBySentiment('negative')" id="filterNegative">😔 Negative</button>
+                <button class="export-btn" onclick="exportJournal()">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+
+            <!-- Entries Grid -->
+            <div class="entries-grid" id="entriesGrid"></div>
+        </div>
+    </div>
+
+    <!-- Entry View Modal -->
+    <div class="modal" id="viewEntryModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeViewModal()">&times;</span>
+            <div id="fullEntryContent"></div>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="printEntry()">
+                    <i class="fas fa-print"></i> Print
+                </button>
+                <button class="btn btn-primary" onclick="closeViewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Journal specific JavaScript
+        let journalEntries = JSON.parse(localStorage.getItem('mindfulspace_journalEntries')) || [];
+        let currentTags = [];
+        let selectedMood = null;
+        let isListening = false;
+        let recognition = null;
+
+        // Initialize speech recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = function() {
+                isListening = true;
+                document.getElementById('voiceBtn').classList.add('listening');
+                document.getElementById('voiceStatus').innerHTML = '<span>Listening... Speak now</span>';
+                document.getElementById('voiceWave').style.display = 'flex';
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                document.getElementById('voiceBtn').classList.remove('listening');
+                document.getElementById('voiceStatus').innerHTML = '<span>Click the microphone to start voice input</span>';
+                document.getElementById('voiceWave').style.display = 'none';
+            };
+
+            recognition.onresult = function(event) {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                document.getElementById('entryContent').value += transcript + ' ';
+                updateWordCount();
+                analyzeSentiment();
+            };
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            displayEntries();
+            setupMoodSelector();
+            updateStats();
+            loadDraft();
+        });
+
+        function toggleVoiceInput() {
+            if (!recognition) {
+                alert('Speech recognition not supported in your browser');
+                return;
+            }
+
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        function setupMoodSelector() {
+            document.querySelectorAll('.mood-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.mood-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedMood = this.dataset.mood;
+                });
+            });
+        }
+
+        function handleTagKeypress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const input = document.getElementById('tagInput');
+                const tag = input.value.trim();
+                
+                if (tag && !currentTags.includes(tag)) {
+                    currentTags.push(tag);
+                    updateTagsDisplay();
+                    input.value = '';
+                }
+            }
+        }
+
+        function updateTagsDisplay() {
+            const tagsList = document.getElementById('tagsList');
+            tagsList.innerHTML = currentTags.map(tag => `
+                <span class="tag">
+                    ${tag}
+                    <i class="fas fa-times" onclick="removeTag('${tag}')"></i>
+                </span>
+            `).join('');
+        }
+
+        function removeTag(tagToRemove) {
+            currentTags = currentTags.filter(tag => tag !== tagToRemove);
+            updateTagsDisplay();
+        }
+
+        function analyzeSentiment() {
+            const content = document.getElementById('entryContent').value;
+            if (content.length < 10) return;
+
+            // Simple sentiment analysis
+            const positiveWords = ['happy', 'good', 'great', 'love', 'wonderful', 'amazing', 'excellent', 'grateful', 'joy', 'peace'];
+            const negativeWords = ['sad', 'bad', 'angry', 'anxious', 'stressed', 'worried', 'fear', 'hate', 'depressed', 'lonely'];
+            
+            const words = content.toLowerCase().split(/\s+/);
+            let score = 0;
+            
+            words.forEach(word => {
+                if (positiveWords.includes(word)) score++;
+                if (negativeWords.includes(word)) score--;
+            });
+
+            const sentiment = score > 2 ? 'positive' : score < -2 ? 'negative' : 'neutral';
+            const progress = ((score + 5) / 10) * 100;
+
+            // Update UI
+            document.getElementById('sentimentIndicator').style.display = 'flex';
+            document.getElementById('sentimentProgress').style.width = progress + '%';
+            document.getElementById('sentimentProgress').className = `sentiment-progress ${sentiment}`;
+            document.getElementById('sentimentLabel').textContent = sentiment.charAt(0).toUpperCase() + sentiment.slice(1);
+            
+            let icon = '😐';
+            if (sentiment === 'positive') icon = '😊';
+            if (sentiment === 'negative') icon = '😔';
+            document.getElementById('sentimentIcon').textContent = icon;
+
+            return sentiment;
+        }
+
+        function updateWordCount() {
+            const content = document.getElementById('entryContent').value;
+            const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+            document.getElementById('wordCount').textContent = words + ' words';
+        }
+
+        function saveJournalEntry() {
+            const title = document.getElementById('entryTitle').value.trim();
+            const content = document.getElementById('entryContent').value.trim();
+
+            if (!title || !content) {
+                showNotification('Please enter both title and content', 'error');
+                return;
+            }
+
+            const sentiment = analyzeSentiment();
+            const wordCount = content.split(/\s+/).length;
+
+            const entry = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                tags: currentTags,
+                mood: selectedMood,
+                sentiment: sentiment,
+                wordCount: wordCount,
+                date: new Date().toISOString(),
+                lastModified: new Date().toISOString()
+            };
+
+            journalEntries.unshift(entry);
+            localStorage.setItem('mindfulspace_journalEntries', JSON.stringify(journalEntries));
+
+            // Clear form
+            clearForm();
+            localStorage.removeItem('journalDraft');
+
+            // Update displays
+            displayEntries();
+            updateStats();
+            showNotification('Journal entry saved!', 'success');
+
+            // Award achievements
+            if (journalEntries.length === 1) {
+                awardAchievement('first_journal');
+            }
+            if (wordCount > 500) {
+                awardAchievement('long_entry');
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('entryTitle').value = '';
+            document.getElementById('entryContent').value = '';
+            currentTags = [];
+            selectedMood = null;
+            updateTagsDisplay();
+            document.querySelectorAll('.mood-option').forEach(o => o.classList.remove('selected'));
+            document.getElementById('sentimentIndicator').style.display = 'none';
+            updateWordCount();
+        }
+
+        function displayEntries(filteredEntries = null) {
+            const entriesGrid = document.getElementById('entriesGrid');
+            const entries = filteredEntries || journalEntries;
+
+            if (entries.length === 0) {
+                entriesGrid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-light);">No journal entries yet. Start writing!</p>';
+                return;
+            }
+
+            entriesGrid.innerHTML = entries.map(entry => `
+                <div class="journal-card sentiment-${entry.sentiment || 'neutral'}" onclick="viewEntry(${entry.id})">
+                    <div class="card-header">
+                        <div class="card-title">${escapeHtml(entry.title)}</div>
+                        <div class="card-date">${formatDate(entry.date)}</div>
+                    </div>
+                    <div class="card-preview">
+                        ${escapeHtml(entry.content.substring(0, 150))}${entry.content.length > 150 ? '...' : ''}
+                    </div>
+                    ${entry.tags && entry.tags.length ? `
+                        <div class="card-tags">
+                            ${entry.tags.map(tag => `<span class="card-tag">${escapeHtml(tag)}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="card-footer">
+                        <div class="card-mood">
+                            ${entry.mood ? `Mood: ${entry.mood}` : ''}
+                            ${entry.wordCount ? ` · ${entry.wordCount} words` : ''}
+                        </div>
+                        <div class="card-actions" onclick="event.stopPropagation()">
+                            <i class="fas fa-edit" onclick="editEntry(${entry.id})" title="Edit"></i>
+                            <i class="fas fa-trash" onclick="deleteEntry(${entry.id})" title="Delete"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchEntries() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (!searchTerm) {
+                displayEntries();
+                return;
+            }
+
+            const filtered = journalEntries.filter(entry => 
+                entry.title.toLowerCase().includes(searchTerm) ||
+                entry.content.toLowerCase().includes(searchTerm) ||
+                (entry.tags && entry.tags.some(tag => tag.toLowerCase().includes(searchTerm)))
+            );
+
+            displayEntries(filtered);
+        }
+
+        function filterBySentiment(sentiment) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`filter${sentiment.charAt(0).toUpperCase() + sentiment.slice(1)}`).classList.add('active');
+
+            if (sentiment === 'all') {
+                displayEntries();
+            } else {
+                const filtered = journalEntries.filter(entry => entry.sentiment === sentiment);
+                displayEntries(filtered);
+            }
+        }
+
+        function viewEntry(id) {
+            const entry = journalEntries.find(e => e.id === id);
+            if (!entry) return;
+
+            const modalContent = document.getElementById('fullEntryContent');
+            modalContent.innerHTML = `
+                <h2 style="margin-bottom: 1rem;">${escapeHtml(entry.title)}</h2>
+                <p style="color: var(--text-light); margin-bottom: 1rem;">
+                    <i class="fas fa-calendar"></i> ${formatDate(entry.date)}
+                    ${entry.wordCount ? ` · ${entry.wordCount} words` : ''}
+                </p>
+                ${entry.mood ? `
+                    <p style="margin-bottom: 1rem;">
+                        <strong>Mood:</strong> 
+                        <span style="background: var(--primary-light); color: white; padding: 0.2rem 1rem; border-radius: 20px;">
+                            ${entry.mood}
+                        </span>
+                    </p>
+                ` : ''}
+                ${entry.sentiment ? `
+                    <p style="margin-bottom: 1rem;">
+                        <strong>Sentiment:</strong> 
+                        <span style="color: ${entry.sentiment === 'positive' ? 'var(--success)' : entry.sentiment === 'negative' ? 'var(--danger)' : 'var(--warning)'}">
+                            ${entry.sentiment}
+                        </span>
+                    </p>
+                ` : ''}
+                ${entry.tags && entry.tags.length ? `
+                    <div style="margin-bottom: 1rem;">
+                        ${entry.tags.map(tag => `<span class="card-tag">${escapeHtml(tag)}</span>`).join(' ')}
+                    </div>
+                ` : ''}
+                <div style="white-space: pre-wrap; line-height: 1.8; background: var(--glass-bg); padding: 1.5rem; border-radius: 15px;">
+                    ${escapeHtml(entry.content)}
+                </div>
+            `;
+
+            document.getElementById('viewEntryModal').style.display = 'flex';
+        }
+
+        function closeViewModal() {
+            document.getElementById('viewEntryModal').style.display = 'none';
+        }
+
+        function editEntry(id) {
+            const entry = journalEntries.find(e => e.id === id);
+            if (!entry) return;
+
+            // Populate form
+            document.getElementById('entryTitle').value = entry.title;
+            document.getElementById('entryContent').value = entry.content;
+            
+            currentTags = entry.tags || [];
+            updateTagsDisplay();
+            
+            if (entry.mood) {
+                selectedMood = entry.mood;
+                document.querySelectorAll('.mood-option').forEach(option => {
+                    if (option.dataset.mood === entry.mood) {
+                        option.classList.add('selected');
+                    }
+                });
+            }
+
+            // Remove old entry
+            journalEntries = journalEntries.filter(e => e.id !== id);
+            localStorage.setItem('mindfulspace_journalEntries', JSON.stringify(journalEntries));
+            
+            // Update displays
+            updateWordCount();
+            analyzeSentiment();
+            displayEntries();
+            updateStats();
+
+            // Scroll to form
+            document.querySelector('.entry-card').scrollIntoView({ behavior: 'smooth' });
+            
+            showNotification('You can now edit your entry', 'info');
+        }
+
+        function deleteEntry(id) {
+            if (confirm('Are you sure you want to delete this entry?')) {
+                journalEntries = journalEntries.filter(e => e.id !== id);
+                localStorage.setItem('mindfulspace_journalEntries', JSON.stringify(journalEntries));
+                displayEntries();
+                updateStats();
+                showNotification('Entry deleted', 'info');
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalEntries').textContent = journalEntries.length;
+            
+            if (journalEntries.length > 0) {
+                const sentiments = journalEntries.map(e => {
+                    if (e.sentiment === 'positive') return 1;
+                    if (e.sentiment === 'negative') return -1;
+                    return 0;
+                });
+                const avgSentiment = sentiments.reduce((a, b) => a + b, 0) / sentiments.length;
+                document.getElementById('avgSentiment').textContent = avgSentiment.toFixed(1);
+            }
+
+            // Calculate streak
+            let streak = 0;
+            if (journalEntries.length > 0) {
+                const sorted = [...journalEntries].sort((a, b) => new Date(b.date) - new Date(a.date));
+                const today = new Date().toISOString().split('T')[0];
+                let currentDate = new Date(today);
+                
+                for (let i = 0; i < sorted.length; i++) {
+                    const entryDate = new Date(sorted[i].date).toISOString().split('T')[0];
+                    if (entryDate === currentDate.toISOString().split('T')[0]) {
+                        streak++;
+                        currentDate.setDate(currentDate.getDate() - 1);
+                    } else {
+                        break;
+                    }
+                }
+            }
+            document.getElementById('writingStreak').textContent = streak;
+
+            // Calculate total words
+            const totalWords = journalEntries.reduce((sum, e) => sum + (e.wordCount || 0), 0);
+            document.getElementById('totalWords').textContent = totalWords;
+        }
+
+        function loadDraft() {
+            const draft = JSON.parse(localStorage.getItem('journalDraft'));
+            if (draft) {
+                const confirmLoad = confirm('You have an unsaved draft. Would you like to load it?');
+                if (confirmLoad) {
+                    document.getElementById('entryTitle').value = draft.title || '';
+                    document.getElementById('entryContent').value = draft.content || '';
+                    currentTags = draft.tags || [];
+                    selectedMood = draft.mood || null;
+                    
+                    updateTagsDisplay();
+                    updateWordCount();
+                    
+                    if (selectedMood) {
+                        document.querySelectorAll('.mood-option').forEach(option => {
+                            if (option.dataset.mood === selectedMood) {
+                                option.classList.add('selected');
+                            }
+                        });
+                    }
+                }
+                localStorage.removeItem('journalDraft');
+            }
+        }
+
+        function exportJournal() {
+            const dataStr = JSON.stringify(journalEntries, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            const exportName = `journal-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const link = document.createElement('a');
+            link.href = dataUri;
+            link.download = exportName;
+            link.click();
+            
+            showNotification('Journal exported successfully!', 'success');
+        }
+
+        function printEntry() {
+            window.print();
+        }
+
+        function toggleBold() {
+            document.execCommand('bold');
+        }
+
+        function toggleItalic() {
+            document.execCommand('italic');
+        }
+
+        function toggleList() {
+            document.execCommand('insertUnorderedList');
+        }
+
+        function clearFormatting() {
+            document.execCommand('removeFormat');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function awardAchievement(id) {
+            let achievements = JSON.parse(localStorage.getItem('mindfulspace_achievements')) || [];
+            if (!achievements.includes(id)) {
+                achievements.push(id);
+                localStorage.setItem('mindfulspace_achievements', JSON.stringify(achievements));
+                showNotification('Achievement unlocked! 🏆', 'success');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            if (typeof NotificationSystem !== 'undefined') {
+                NotificationSystem.show(message, type);
+            } else {
+                alert(message);
+            }
+        }
+    </script>
+</body>
+</html>
